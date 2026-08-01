@@ -26,14 +26,23 @@ Describe your small technical modification to the example project.
 Include:
 
 - What you changed
+  I changed the target variable in the Seaborn Penguins dataset from species to sex.My modified version classifies penguins as Male or Female based on the physical measurements. I also chose to expand the hyper-parametes by testing additional values for n_estimators, max_depth, min_samples_split.
 - Why you chose that change
+  I chose to make this modification because predicting sex of the penguins was a challenging problem as measurements may be similar and very slight change might cause the difference. I wanted to experiment that prediction.
 - How you verified that it worked
+I ran the model after making changes and confirmed the output showed the target classes as Male or Female. Test accuracy scores were acquired for each model and it reflected the modification I made.
 - What result, output, chart, metric, or behavior confirmed the change
+  The random forest produced a highest test accuracy.
+  DEcision Tree model scored .836 accuracy, Random Forest scored .896 accuracy and Gradient Boosting scored .881 accuracy.
 
 Compared with the example project,
 explain what is different and why the change matters.
 
+  The example file had a accuracy score of 1.00 for the random forest model and decreased to .896 after my modification.The reason mainly because the example model uses exactly 200 trees to predict with default values, so the evaluvation is lot more straight forward whereas my modification tests 96 different parameter combination with a 5 fold cross validation which might cause some overlapping results as the target variable is Sex.
+
 Was it easy, or surprisingly challenging and why do you think so?
+
+It was challenging , to understand how each models work .Though making the change to the target variable was simple, understanding  how estimators affect the model performance required extensive understanding.
 
 ## Phase 5. Custom Project
 
@@ -41,65 +50,63 @@ Describe your custom project and how you made your modeling decisions.
 
 Be specific about what changed from the example project.
 
+My custom project used the Seaborn Penguins dataset to predict the sex of a penguin based on physical measuremnets.
+
+  Compared to the example project, I changed the target variable from species to sex and expanded the Random Forest parameter. These changes provided a deeper analysis of the model.
+
 ### Basis and Data
 
 Describe the dataset, input, or example you started with.
 
-Include:
+I kept the same Penguin dataset as in the example file which icludes a Seaborn Library. The dataset consists of measuremnets such as Bill Length, Bill depth, Flipper length, Body mass.
 
-- The original example dataset or input
-- The data source
-- Why you chose it, kept it, or changed it
-- Any important limitations or assumptions
+I changed the target variable from species to sex to analyse how the ensemble method provides benefit on more difficult problems.
+
+Some limitations were only numeric values were used.
+ The dataset contains only 333 records. The Random Forest model focuses only on the dataset measurments and does not consider any changes to the  environment to predict the target.
 
 ### Modeling Approach
 
-Describe the problem type and modeling approach for this project.
-
-Include:
-
-- Is this supervised or unsupervised and how do you know
-- Is this classification, regression, clustering, recommendation, forecasting, or another type of ML task
-- What kind of target works well for this approach
-- Why your selected model or method is appropriate
+This is a supervised machine learning problem because the dataset contains known values that are used to train the model.
 
 ### Target
 
 Describe the example target variable.
 
-Then describe your chosen target variable.
-
-Explain how your target choice changes the modeling approach, interpretation, or evaluation.
+The target variable in the example file was species , I changed it to sex. Changing the target made it challenging as male and female have very similar characteristics and few minor difference which makes it harder on the model to predict the target.
 
 ### Features
 
 Describe the example features.
 
-Then describe the features you used to predict your target.
-
-Explain what you changed, added, removed, or kept and why.
+   The example features include
+     bill_length_mm
+       bill_depth_mm
+         flipper_length_mm
+           body_mass_g
+I used the same features from the example, as my main focus was to analyze the impact of the change in target varible. The existing features still proved as influencers to predict the sex of the penguin.
 
 ### Evaluation and Results
 
 Describe how you evaluated your model.
 
-Include:
+I evaluated the model performance using test accuracy .
+  single_tree        test accuracy = 0.836
+  random_forest      test accuracy = 0.896
+  gradient_boosting  test accuracy = 0.881
+ Best model: random_forest with test accuracy = 0.896
+The random forest achieved the highest test accuracy of 89.6% making it the strongest model for comparison.
 
-- The metric or evidence you used
-- The main result
-- Whether the result was useful, interesting, surprising, or disappointing
-- Any weakness, limitation, or next improvement
+The Decision tree model only had an accuracy of 83.6% whereas the Random Forest has a 6% higher accuracy. This proves theat combining multiple decision trees into an ensemble improved accuracy.
 
+Some limitations include dataset size , limited features(only 4 features) , potential overlap between male and female measurements as the target variable is hard to predict based on the available features.
 ### Summary
 
 Summarize your custom project.
-
-Include:
-
-- How you implemented your custom model
-- What results you got
-- What you learned
-- How well you exercised the skills covered in this project
-- What kinds of real problems you could apply these skills to in the future
+In this custom project, I modified the notebook by changing the variable from species to sex and expanding the Random Forest parameter.
+  I trained and compared the decision tree, Random Forest, and Gradient Boosting using the Penguin dataset.
+    The Random forest produced a 0.896 % accuracy, and performed better than the decision tree and the gradient boosting models.
+Through this project, I learnt how changing the target variable affects the performance of the modeland how tuning the different parameters improve the ensemble models.
 
 Display at least one image or screenshot showing your work.
+![1785553020654](image/index/1785553020654.png)
